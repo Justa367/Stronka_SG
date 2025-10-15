@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { Facebook, Instagram, Mail, Phone, MapPin } from "lucide-react"
-import { useLanguage } from "@/lib/language-context"
+import Link from "next/link";
+import { Facebook, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { useLanguage } from "@/lib/language-context";
 
 export function Footer() {
-  const { t } = useLanguage()
+  const { t } = useLanguage();
 
   return (
     <footer className="bg-card border-t border-border mt-20">
@@ -15,7 +15,8 @@ export function Footer() {
           <div>
             <h3 className="font-bold text-lg mb-4">{t.footer.company}</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Profesjonalny catering dla firm i wydarzeń specjalnych. Świeże produkty, wyjątkowy smak.
+              Profesjonalny catering dla firm i wydarzeń specjalnych. Świeże
+              produkty, wyjątkowy smak.
             </p>
           </div>
 
@@ -24,22 +25,34 @@ export function Footer() {
             <h3 className="font-bold text-lg mb-4">{t.nav.menu}</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                <Link
+                  href="/"
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                >
                   {t.nav.home}
                 </Link>
               </li>
               <li>
-                <Link href="/menu" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                <Link
+                  href="/menu"
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                >
                   {t.nav.menu}
                 </Link>
               </li>
               <li>
-                <Link href="/weddings" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                <Link
+                  href="/weddings"
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                >
                   {t.nav.weddings}
                 </Link>
               </li>
               <li>
-                <Link href="/catering" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                <Link
+                  href="/catering"
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                >
                   {t.nav.catering}
                 </Link>
               </li>
@@ -52,7 +65,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-muted-foreground text-sm">
                 <Phone className="h-4 w-4 text-primary" />
-                +48 123 456 789
+                +48 605 846 393
               </li>
               <li className="flex items-center gap-2 text-muted-foreground text-sm">
                 <Mail className="h-4 w-4 text-primary" />
@@ -60,7 +73,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2 text-muted-foreground text-sm">
                 <MapPin className="h-4 w-4 text-primary" />
-                ul. Przykładowa 123, Warszawa
+                ul. Michała Grażyńskiego 141, Bielsko-Biała
               </li>
             </ul>
           </div>
@@ -94,5 +107,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

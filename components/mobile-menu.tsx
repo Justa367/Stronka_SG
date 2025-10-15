@@ -1,17 +1,17 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { useLanguage } from "@/lib/language-context"
-import { cn } from "@/lib/utils"
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/lib/language-context";
+import { cn } from "@/lib/utils";
 
 export function MobileMenu() {
-  const [isOpen, setIsOpen] = useState(false)
-  const pathname = usePathname()
-  const { t } = useLanguage()
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const { t } = useLanguage();
 
   const links = [
     { href: "/", label: t.nav.home },
@@ -20,24 +20,36 @@ export function MobileMenu() {
     { href: "/catering", label: t.nav.catering },
     { href: "/gallery", label: t.nav.gallery },
     { href: "/faq", label: t.nav.faq },
-  ]
+  ];
 
   return (
     <>
-      <Button variant="ghost" size="icon" className="md:hidden rounded-full" onClick={() => setIsOpen(!isOpen)}>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="md:hidden rounded-full"
+        onClick={() => setIsOpen(!isOpen)}
+      >
         {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </Button>
 
       {/* Mobile Menu Overlay */}
       <div
         className={cn(
-          "fixed inset-0 bg-background/95 backdrop-blur-lg z-50 md:hidden transition-all duration-300",
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
+          "fixed inset-0 bg-background/98 backdrop-blur-2xl z-50 md:hidden transition-all duration-300",
+          isOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         )}
       >
         <div className="container mx-auto px-4 py-6">
           <div className="flex justify-end mb-8">
-            <Button variant="ghost" size="icon" className="rounded-full" onClick={() => setIsOpen(false)}>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="rounded-full"
+              onClick={() => setIsOpen(false)}
+            >
               <X className="h-6 w-6" />
             </Button>
           </div>
@@ -51,11 +63,15 @@ export function MobileMenu() {
                 className={cn(
                   "block px-6 py-4 rounded-lg text-lg font-medium transition-all",
                   "hover:bg-primary hover:text-primary-foreground",
-                  pathname === link.href ? "bg-primary text-primary-foreground" : "text-foreground/80",
+                  pathname === link.href
+                    ? "bg-primary text-primary-foreground"
+                    : "text-foreground/80"
                 )}
                 style={{
                   animationDelay: `${index * 50}ms`,
-                  animation: isOpen ? "slideInRight 0.3s ease-out forwards" : "none",
+                  animation: isOpen
+                    ? "slideInRight 0.3s ease-out forwards"
+                    : "none",
                 }}
               >
                 <span className="text-primary/50 mr-3">0{index + 1}</span>
@@ -79,5 +95,5 @@ export function MobileMenu() {
         }
       `}</style>
     </>
-  )
+  );
 }

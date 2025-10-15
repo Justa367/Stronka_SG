@@ -33,7 +33,7 @@ export function Navigation() {
           >
             <UtensilsCrossed className="h-6 w-6 md:h-8 md:w-8 text-primary" />
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Stołówka gwiazda
+              Stołówka Gwiazda
             </span>
           </Link>
 
